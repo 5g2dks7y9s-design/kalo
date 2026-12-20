@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Рулетка желаний</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><h1>Рулетка желаний</h1><div id="me" class="pill hide"></div></div>
+
+  <div id="auth" class="card hide">
+    <div class="tabs"><button id="tl" class="on">Вход</button><button id="tr">Регистрация</button></div>
+    <input id="u" placeholder="Логин" autocapitalize="off" autocorrect="off">
+    <input id="p" type="password" placeholder="Пароль (от 6 символов)">
+    <button id="go" class="main">Войти</button>
+    <div id="aerr" class="err"></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="tabs" id="apptabs"><button id="t1" class="on">Рулетка</button><button id="t2" class="hide">Админ-панель</button><button id="out">Выйти</button></div>
+
+    <div id="v1">
+      <div class="card">
+        <h2>Выберите рулетку</h2>
+        <div id="rl" class="rl"></div>
+        <div id="empty" class="mu hide">Пока нет рулеток. Загляните позже.</div>
+        <div id="game" class="hide">
+          <div class="mu" id="rinfo"></div>
+          <div class="ww"><div class="ptr"></div><canvas id="wheel" width="600" height="600"></canvas></div>
+          <div class="res" id="res"></div>
+          <div class="center"><button id="spin" class="main">Крутить</button></div>
+        </div>
+      </div>
+      <div class="card"><h2>Мои желания</h2><div id="hist" class="mu">Пока пусто</div></div>
+    </div>
+
+    <div id="v2" class="hide">
+      <div class="card">
+        <h2>Пополнить баланс по ID</h2>
+        <input id="aid" placeholder="ID пользователя" type="number">
+        <input id="asum" placeholder="Сумма (можно со знаком минус)" type="number">
+        <button id="atop" class="main">Пополнить</button>
+        <div id="amsg" class="mu"></div>
+      </div>
+      <div class="card">
+        <h2>Добавить новую рулетку</h2>
+        <input id="rn" placeholder="Название рулетки">
+        <input id="rc" placeholder="Цена вращения" type="number" value="10">
+        <textarea id="rw" placeholder="Желания — каждое с новой строки (минимум 2)"></textarea>
+        <button id="radd" class="main">Добавить рулетку</button>
+        <div id="rmsg" class="mu"></div>
+      </div>
+      <div class="card"><h2>Рулетки</h2><div id="alist" class="mu">—</div></div>
+      <div class="card"><h2>Пользователи</h2><div id="ulist" class="mu">—</div></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
